@@ -170,7 +170,6 @@ export async function POST(request: Request) {
         orderNo,
         status,
         paymentMethod: isHalan ? 'halan_manual' : 'cash_on_delivery',
-        totalCents,
       },
       { status: 201 },
     )
