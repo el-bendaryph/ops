@@ -121,13 +121,9 @@ export async function GET(request: Request) {
       sql`
         SELECT
           id,
-          sku,
           "nameAr",
           "nameEn",
           "activeIngredient",
-          barcode,
-          price,
-          cost,
           category,
           pack,
           (stock > 0) AS "inStock"
@@ -136,11 +132,13 @@ export async function GET(request: Request) {
           AND (${query} = ''
             OR COALESCE("nameAr", '') ILIKE ${searchPattern}
             OR COALESCE("nameEn", '') ILIKE ${searchPattern}
-            OR COALESCE(sku, '') ILIKE ${searchPattern}
             OR COALESCE("activeIngredient", '') ILIKE ${searchPattern}
             OR COALESCE(category, '') ILIKE ${searchPattern}
             OR COALESCE(barcode, '') ILIKE ${searchPattern})
-          AND (${category} = '' OR category = ${category})
+          AND (
+            ${category} = '' OR
+            REGEXP_REPLACE(category, '^All[[:space:]]*/[[:space:]]*', '', 'i') = ${category}
+          )
         ORDER BY COALESCE("nameAr", "nameEn") ASC, id ASC
         LIMIT ${limit} OFFSET ${offset}
       `,
@@ -153,11 +151,13 @@ export async function GET(request: Request) {
           AND (${query} = ''
             OR COALESCE("nameAr", '') ILIKE ${searchPattern}
             OR COALESCE("nameEn", '') ILIKE ${searchPattern}
-            OR COALESCE(sku, '') ILIKE ${searchPattern}
             OR COALESCE("activeIngredient", '') ILIKE ${searchPattern}
             OR COALESCE(category, '') ILIKE ${searchPattern}
             OR COALESCE(barcode, '') ILIKE ${searchPattern})
-          AND (${category} = '' OR category = ${category})
+          AND (
+            ${category} = '' OR
+            REGEXP_REPLACE(category, '^All[[:space:]]*/[[:space:]]*', '', 'i') = ${category}
+          )
       `,
       sql`
         SELECT DISTINCT category
@@ -170,6 +170,12 @@ export async function GET(request: Request) {
     ])
 
     const total = Number(totals[0]?.count ?? 0)
+    const customerProducts = products.map((product) => ({
+      ...product,
+      category: normalizeCategory(
+        typeof product.category === 'string' ? product.category : null,
+      ),
+    }))
     const mergedCategories = Array.from(
       new Set<string>([
         ...PHARMACY_CATEGORIES,
@@ -193,7 +199,7 @@ export async function GET(request: Request) {
         catalogFeedUrl: `${origin}/api/meta/feed`,
         webhookUrl: `${origin}/api/meta/webhook`,
       },
-      products,
+      products: customerProducts,
     })
   } catch {
     return Response.json(

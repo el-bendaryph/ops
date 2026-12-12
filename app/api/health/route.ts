@@ -15,17 +15,19 @@ export async function GET() {
   try {
     const sql = neon(databaseUrl)
     const result = await sql`
-      SELECT to_regclass('public."STORAGE_DATABASE_TABLE"') IS NOT NULL AS catalog_ready
+      SELECT
+        COUNT(*)::int AS total,
+        COUNT(*) FILTER (WHERE stock > 0)::int AS in_stock
+      FROM public."STORAGE_DATABASE_TABLE"
+      WHERE "needsReview" IS FALSE
     `
 
-    if (!result[0]?.catalog_ready) {
-      return Response.json(
-        { ok: false, error: 'Catalog is unavailable' },
-        { status: 503 },
-      )
-    }
-
-    return Response.json({ ok: true, database: 'connected' })
+    return Response.json({
+      ok: true,
+      database: 'connected',
+      products: Number(result[0]?.total ?? 0),
+      inStock: Number(result[0]?.in_stock ?? 0),
+    })
   } catch {
     return Response.json(
       { ok: false, error: 'Database health check failed' },

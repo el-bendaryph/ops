@@ -4,11 +4,12 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 const siteUrl = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined)
+const brandLogo = '/bendary-assets/1f679769500545ba-image_20261126_065221.webp'
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: 'صيدليات البنداري | رعاية من القلب',
-  description: 'صيدليات البنداري — رعاية من القلب منذ عام 1980. تسوق الأدوية ومنتجات العناية، وتواصل مع فروعنا على مدار 24 ساعة.',
+  title: 'صيدليات البنداري | رعاية صحية من القلب منذ 1980',
+  description: 'صيدليات البنداري — رعاية صحية من القلب منذ 1980. ابحث في كتالوج الأدوية ومنتجات العناية، واعرف فروعنا وخدماتنا على مدار الساعة.',
   alternates: {
     languages: {
       ar: '/',
@@ -20,40 +21,23 @@ export const metadata: Metadata = {
     locale: 'ar_EG',
     title: 'صيدليات البنداري - رعاية من القلب',
     description: 'اطلب دواءك، ارفع روشتتك، وتواصل مع صيدليات البنداري.',
-    images: siteUrl ? ['/apple-icon.png'] : undefined,
+    images: siteUrl ? [brandLogo] : undefined,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'صيدليات البنداري - رعاية من القلب',
     description: 'متجر وفروع صيدليات البنداري.',
-    images: siteUrl ? ['/apple-icon.png'] : undefined,
+    images: siteUrl ? [brandLogo] : undefined,
   },
-  generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: [{ url: brandLogo, type: 'image/webp' }],
+    apple: brandLogo,
   },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#C8102E',
 }
 
 export default function RootLayout({
