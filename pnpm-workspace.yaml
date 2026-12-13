@@ -1,11 +1,11 @@
 onlyBuiltDependencies:
-  - "@prisma/client"
-  - "@prisma/engines"
-  - prisma
-  - esbuild
-  - "@esbuild/linux-x64"
-  - "@swc/core"
-  - "@swc/core-linux-x64-gnu"
-  - sharp
-  - unrs-resolver
-  - "@tailwindcss/oxide"
+    - "@prisma/client"
+    - "@prisma/engines"
+    - prisma
+    - esbuild
+    - "@esbuild/linux-x64"
+    - "@swc/core"
+    - "@swc/core-linux-x64-gnu"
+    - sharp
+    - unrs-resolver
+    - "@tailwindcss/oxide"
