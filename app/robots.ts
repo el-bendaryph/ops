@@ -13,10 +13,5 @@ export default function robots(): MetadataRoute.Robots {
 }
 
 function getSiteUrl() {
-  const configuredUrl = process.env.SITE_URL
-  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
-
-  if (configuredUrl) return configuredUrl.replace(/\/$/, '')
-  if (vercelUrl) return `https://${vercelUrl}`
-  return 'http://localhost:3000'
+  return 'https://www.bendaryph.com'
 }

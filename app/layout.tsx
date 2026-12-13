@@ -3,31 +3,34 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const siteUrl = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined)
+const siteUrl = 'https://www.bendaryph.com'
 const brandLogo = '/bendary-assets/1f679769500545ba-image_20261126_065221.webp'
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(siteUrl),
   title: 'صيدليات البنداري | رعاية صحية من القلب منذ 1980',
   description: 'صيدليات البنداري — رعاية صحية من القلب منذ 1980. ابحث في كتالوج الأدوية ومنتجات العناية، واعرف فروعنا وخدماتنا على مدار الساعة.',
+  keywords: ['صيدليات البنداري', 'صيدلية', 'أدوية', 'منتجات العناية', 'صيدليات طنطا', 'El-Bendary Pharmacy'],
   alternates: {
-    languages: {
-      ar: '/',
-      en: '/en',
-    },
+    canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'ar_EG',
+    url: siteUrl,
     title: 'صيدليات البنداري - رعاية من القلب',
     description: 'اطلب دواءك، ارفع روشتتك، وتواصل مع صيدليات البنداري.',
-    images: siteUrl ? [brandLogo] : undefined,
+    images: [brandLogo],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'صيدليات البنداري - رعاية من القلب',
     description: 'متجر وفروع صيدليات البنداري.',
-    images: siteUrl ? [brandLogo] : undefined,
+    images: [brandLogo],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   icons: {
     icon: [{ url: brandLogo, type: 'image/webp' }],
